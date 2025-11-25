@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Libros - (HTML puro)</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Administrar Libros</h1>
+
+        <!-- Formulario para agregar libro (estático, no envía a servidor) -->
+        <form method="POST" action="#">
+            <div class="form-group">
+                <label for="titulo">Título:</label>
+                <input type="text" name="titulo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="autor">Autor:</label>
+                <input type="text" name="autor" required>
+            </div>
+
+            <div class="form-group">
+                <label for="anio">Año de publicación:</label>
+                <input type="number" name="anio" required>
+            </div>
+
+            <div class="form-group">
+                <label for="genero">Género:</label>
+                <input type="text" name="genero">
+            </div>
+
+            <button type="submit" name="agregar" class="btn">Agregar Libro</button>
+        </form>
+
+        <h2>Lista de Libros</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Año de Publicación</th>
+                    <th>Género</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Fila de ejemplo 1 -->
+                <form method="POST" action="#">
+                    <tr>
+                        <td>1</td>
+                        <td><input type="text" name="titulo" value="Cien años de soledad" required></td>
+                        <td><input type="text" name="autor" value="Gabriel García Márquez" required></td>
+                        <td><input type="number" name="anio" value="1967" required></td>
+                        <td><input type="text" name="genero" value="Novela"></td>
+                        <td>
+                            <input type="hidden" name="id" value="1">
+                            <button type="submit" name="actualizar" class="btn">Guardar cambios</button>
+                            <a href="#" class="btn btn-delete">Eliminar</a>
+                        </td>
+                    </tr>
+                </form>
+
+                <!-- Fila de ejemplo 2 -->
+                <form method="POST" action="#">
+                    <tr>
+                        <td>2</td>
+                        <td><input type="text" name="titulo" value="El Principito" required></td>
+                        <td><input type="text" name="autor" value="Antoine de Saint-Exupéry" required></td>
+                        <td><input type="number" name="anio" value="1943" required></td>
+                        <td><input type="text" name="genero" value="Infantil / Filosófico"></td>
+                        <td>
+                            <input type="hidden" name="id" value="2">
+                            <button type="submit" name="actualizar" class="btn">Guardar cambios</button>
+                            <a href="#" class="btn btn-delete">Eliminar</a>
+                        </td>
+                    </tr>
+                </form>
+
+                <!-- Si no hay libros, mostrar fila de ejemplo: -->
+                <!-- <tr><td colspan="6">No hay libros registrados</td></tr> -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Nota: este HTML es estático. Para funcionalidad real, necesita backend/PHP. -->
+</body>
+</html>
